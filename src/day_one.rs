@@ -1,6 +1,6 @@
+use crate::ingest::file_to_string;
 use std::collections::HashMap;
 use std::error::Error;
-use std::fs;
 use std::io;
 pub fn solve() {
     println!("Solving part 1");
@@ -16,7 +16,7 @@ pub fn solve() {
 }
 
 fn part_1() -> Result<usize, Box<dyn Error>> {
-    let input = fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/input/1/1.txt"))?;
+    let input = file_to_string(1, 1)?;
     let mut map: HashMap<usize, usize> = HashMap::new();
 
     for line in input.split_whitespace() {
@@ -76,7 +76,7 @@ fn part_1() -> Result<usize, Box<dyn Error>> {
 
 // Didn't expect part 2 to be so similar, otherwise would've made it more modular.
 fn part_2() -> Result<usize, Box<dyn Error>> {
-    let input = fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/input/1/1.txt"))?;
+    let input = file_to_string(1, 1)?;
     let mut map: HashMap<usize, usize> = HashMap::new();
 
     for line in input.split_whitespace() {
